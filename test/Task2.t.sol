@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test, console} from "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 import {MyGovernor} from "../src/MyGovernor.sol";
 import {GovernanceToken} from "../src/GovernanceToken.sol";
 import {TimelockController} from "@openzeppelin/contracts/governance/TimelockController.sol";

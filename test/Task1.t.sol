@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
-import {Test, console} from "forge-std/Test.sol";
+import {Test} from "forge-std/Test.sol";
 import {GovernanceToken} from "../src/GovernanceToken.sol";
 import {TokenVesting} from "../src/TokenVesting.sol";
 
@@ -43,7 +43,7 @@ contract Task1Test is Test {
 
         uint256 teamAmount = (INITIAL_SUPPLY * 40) / 100;
         vesting = new TokenVesting(address(token), team, block.timestamp, VESTING_DURATION);
-        token.transfer(address(vesting), teamAmount);
+        require(token.transfer(address(vesting), teamAmount), "Transfer to vesting failed");
     }
 
     function testInitialDistribution() public view {
@@ -78,7 +78,7 @@ contract Task1Test is Test {
         assertEq(token.getPastVotes(user1, block1), amount);
         
         vm.prank(user1);
-        token.transfer(user2, 40 * 1e18);
+        require(token.transfer(user2, 40 * 1e18), "Transfer to user2 failed");
         
         uint256 block2 = block.number;
         vm.roll(block2 + 1);
@@ -151,7 +151,7 @@ contract Task1Test is Test {
         assertEq(token.getVotes(user2), 0);
         
         vm.prank(user1);
-        token.transfer(user2, 40 * 1e18);
+        require(token.transfer(user2, 40 * 1e18), "Transfer to user2 failed");
         
         assertEq(token.getVotes(user1), 60 * 1e18);
         assertEq(token.getVotes(user2), 40 * 1e18);
