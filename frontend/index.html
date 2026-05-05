@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DAO Governance Dashboard</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; background: #f4f4f9; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); margin-bottom: 20px; }
+        h1, h2 { color: #333; }
+        button { padding: 10px 20px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 4px; }
+        button:disabled { background: #ccc; }
+        input { padding: 8px; margin-right: 10px; border: 1px solid #ddd; border-radius: 4px; }
+        .proposal { border-bottom: 1px solid #eee; padding: 10px 0; }
+        .status { font-weight: bold; color: #666; }
+    </style>
+</head>
+<body>
+    <h1>DAO Governance Dashboard</h1>
+    
+    <div class="card">
+        <h2>Wallet</h2>
+        <button id="connectBtn">Connect Wallet</button>
+        <p id="accountArea">Not connected</p>
+    </div>
+
+    <div class="card">
+        <h2>Token Info</h2>
+        <p>Balance: <span id="balance">0</span> GT</p>
+        <p>Voting Power: <span id="votingPower">0</span></p>
+        <p>Delegated to: <span id="delegateAddr">None</span></p>
+        <input type="text" id="delegateTo" placeholder="Address to delegate to">
+        <button id="delegateBtn">Delegate</button>
+    </div>
+
+    <div class="card">
+        <h2>Proposals</h2>
+        <div id="proposalList">Loading proposals...</div>
+    </div>
+
+    <div class="card">
+        <h2>Vote</h2>
+        <input type="text" id="proposalId" placeholder="Proposal ID">
+        <select id="voteSupport">
+            <option value="1">For</option>
+            <option value="0">Against</option>
+            <option value="2">Abstain</option>
+        </select>
+        <button id="voteBtn">Cast Vote</button>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
